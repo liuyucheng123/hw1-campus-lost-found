@@ -399,10 +399,16 @@ img {
 
 .filters .field {
   flex: 1 1 150px;
+  min-width: 0;
 }
 
 .filters .field.search {
   flex: 2 1 240px;
+}
+
+.filters select,
+.filters input {
+  min-width: 0;
 }
 
 .filters .btn {
@@ -690,6 +696,22 @@ img {
   }
 
   .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filters .field,
+  .filters .field.search,
+  .filters .btn {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .item-grid {
     grid-template-columns: 1fr;
   }
 
