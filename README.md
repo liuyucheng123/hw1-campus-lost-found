@@ -177,10 +177,19 @@ hw1-campus-lost-found/
 
 **渲染策略**：所有依赖数据库与会话的页面显式 `export const dynamic = "force-dynamic"`，保证干净克隆在 `prisma migrate` 之前不会在构建期访问数据库。
 
+### 2.6 界面预览
+
+| 首页（搜索 / 筛选 / 分页） | 信息详情 |
+| --- | --- |
+| ![首页](./docs/screenshots/home.png) | ![详情](./docs/screenshots/detail.png) |
+
+| 管理后台（仅管理员） | 移动端 |
+| --- | --- |
+| ![管理后台](./docs/screenshots/admin.png) | ![移动端](./docs/screenshots/mobile-home.png) |
+
 ---
 
 ## 三、快速开始
-
 ### 3.1 环境要求
 
 - Node.js ≥ 20.9（开发与验证使用 Node 26.13.1）
