@@ -1,0 +1,75 @@
+// 校园失物招领平台数据模型
+// 说明：SQLite 不支持枚举类型，角色/状态字段使用字符串 + 应用层常量约束（见 lib/constants.ts）
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  studentNo    String   @unique // 学号，登录账号
+  name         String
+  passwordHash String
+  role         String   @default("USER") // USER | ADMIN
+  createdAt    DateTime @default(now())
+
+  items          Item[]
+  claims         Claim[] @relation("Applicant")
+  reviewedClaims Claim[] @relation("Reviewer")
+}
+
+model Category {
+  id    Int    @id @default(autoincrement())
+  name  String @unique
+  slug  String @unique
+  items Item[]
+}
+
+model Item {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  location    String // 拾得/遗失地点
+  happenedAt  DateTime // 发生时间
+  status      String   @default("UNCLAIMED") // UNCLAIMED | CLAIMED | CLOSED
+  imageUrl    String? // 可选：图片地址
+  contact     String // 联系方式
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  ownerId Int
+  owner   User @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  categoryId Int
+  category   Category @relation(fields: [categoryId], references: [id])
+
+  claims Claim[]
+
+  @@index([status, createdAt])
+  @@index([categoryId])
+}
+
+model Claim {
+  id      Int      @id @default(autoincrement())
+  message String // 认领说明（物品特征等）
+  status  String   @default("PENDING") // PENDING | APPROVED | REJECTED
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  itemId Int
+  item   Item @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  applicantId Int
+  applicant   User @relation("Applicant", fields: [applicantId], references: [id], onDelete: Cascade)
+
+  reviewedById Int?
+  reviewedBy   User? @relation("Reviewer", fields: [reviewedById], references: [id])
+
+  @@unique([itemId, applicantId]) // 同一用户对同一物品只能申请一次
+  @@index([status])
+}
