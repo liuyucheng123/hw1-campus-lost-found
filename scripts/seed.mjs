@@ -22,7 +22,7 @@ const CATEGORIES = [
 ];
 
 const USERS = [
-  { studentNo: "20230001", name: "管理员", role: "ADMIN", password: "Admin@123456" },
+  { studentNo: "20230001", name: "教务老师", role: "ADMIN", password: "Admin@123456" },
   { studentNo: "20230002", name: "王小明", role: "USER", password: "User@123456" },
   { studentNo: "20230003", name: "李思远", role: "USER", password: "User@123456" },
   { studentNo: "20230004", name: "张雨桐", role: "USER", password: "User@123456" },
