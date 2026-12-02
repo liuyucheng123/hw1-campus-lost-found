@@ -160,7 +160,7 @@ hw1-campus-lost-found/
 │  └─ dev.db              # 本地数据库（不入库）
 ├─ scripts/seed.mjs       # 演示数据种子
 ├─ tests/                 # Vitest 单元测试
-├─ docs/答辩要点.md        # 关键实现问答清单
+├─ docs/screenshots/      # 界面截图
 ├─ AI_USAGE.md
 └─ README.md
 ```
